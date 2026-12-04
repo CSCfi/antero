@@ -34,4 +34,3 @@ CREATE TABLE [dbo].[f_vastaavuusavain](
 	[jarjestys_ammattiryhma2] [varchar](26) NULL,
 	[jarjestys_koulutusaste] [int] NULL
 ) ON [PRIMARY]
-GO

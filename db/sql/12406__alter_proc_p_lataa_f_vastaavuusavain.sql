@@ -1,18 +1,6 @@
 USE [VipunenTK_DW]
 GO
 
-/****** Object:  StoredProcedure [dbo].[p_lataa_f_vastaavuusavain]    Script Date: 4.12.2026 8.56.47 ******/
-SET ANSI_NULLS ON
-GO
-
-SET QUOTED_IDENTIFIER ON
-GO
-
-
-
-
-
-
 /****** Script for SelectTopNRows command from SSMS  ******/
 
 ALTER   procedure  [dbo].[p_lataa_f_vastaavuusavain] as
