@@ -4082,7 +4082,11 @@
               "var jaksoja = [Jaksoista vastattu_s]",
               "var ehto = jaksoja < 5 && (ISFILTERED([monivalintavaihtoehto_fi]) || ISFILTERED([monivalintavaihtoehto_sv]) || ISFILTERED([monivalintavaihtoehto_en]))",
               "var kesto_ka = DIVIDE(paivia, jaksoja)",
-              "return IF(ehto, BLANK(), kesto_ka)"
+              "return IF(",
+              "\tehto",
+              "\t, BLANK()",
+              "\t, kesto_ka",
+              ")"
             ],
             "formatString": "#,0.0"
           },
@@ -7368,6 +7372,192 @@
         ]
       },
       {
+        "name": "Osaamisalat_avain",
+        "isHidden": true,
+        "columns": [
+          {
+            "name": "osaamisalat_avain",
+            "dataType": "string",
+            "sourceColumn": "osaamisalat_avain",
+            "sourceProviderType": "VarChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Osaamisalat_avain",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": "SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]",
+              "dataSource": "SqlServer dwitvipusql22 ANTERO"
+            },
+            "annotations": [
+              {
+                "name": "QueryEditorSerialization",
+                "value": "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": "SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]"
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Osaamisalat_avain"
+          },
+          {
+            "name": "QueryEditorSerialization",
+            "value": "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
+          }
+        ]
+      },
+      {
+        "name": "Osaamisalat",
+        "columns": [
+          {
+            "name": "osaamisalat_avain",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "osaamisalat_avain",
+            "sourceProviderType": "VarChar"
+          },
+          {
+            "name": "Koodit Osaamisala",
+            "dataType": "string",
+            "sourceColumn": "Koodit Osaamisala",
+            "sourceProviderType": "VarChar"
+          },
+          {
+            "name": "Osaamisala",
+            "dataType": "string",
+            "sourceColumn": "Osaamisala",
+            "sourceProviderType": "VarChar"
+          },
+          {
+            "name": "Kompetensområde",
+            "dataType": "string",
+            "sourceColumn": "Kompetensområde",
+            "sourceProviderType": "VarChar"
+          },
+          {
+            "name": "Competence area",
+            "dataType": "string",
+            "sourceColumn": "Competence area",
+            "sourceProviderType": "VarChar"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Osaamisalat",
+            "dataView": "full",
+            "source": {
+              "type": "query",
+              "query": [
+                "SELECT DISTINCT ",
+                "\t[osaamisalat_avain]",
+                "\t,[Koodit Osaamisala] = d.koodi",
+                "\t,[Osaamisala] = d.selite_fi",
+                "\t,[Kompetensområde] = d.selite_sv",
+                "\t,[Competence area] = d.selite_en",
+                "FROM (",
+                "\tSELECT DISTINCT",
+                "\t\t[osaamisalat_avain]",
+                "\t\t,[osaamisala] = TRIM(value)",
+                "\tFROM (",
+                "\t\tSELECT DISTINCT",
+                "\t\t\t[osaamisalat_avain]",
+                "\t\tFROM [dw].[f_arvo_amis_tep]",
+                "\t) q",
+                "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca",
+                ") q2",
+                "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala"
+              ],
+              "dataSource": "SqlServer dwitvipusql22 ANTERO"
+            },
+            "annotations": [
+              {
+                "name": "QueryEditorSerialization",
+                "value": [
+                  "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT ",
+                  "\t[osaamisalat_avain]",
+                  "\t,[Koodit Osaamisala] = d.koodi",
+                  "\t,[Osaamisala] = d.selite_fi",
+                  "\t,[Kompetensområde] = d.selite_sv",
+                  "\t,[Competence area] = d.selite_en",
+                  "FROM (",
+                  "\tSELECT DISTINCT",
+                  "\t\t[osaamisalat_avain]",
+                  "\t\t,[osaamisala] = TRIM(value)",
+                  "\tFROM (",
+                  "\t\tSELECT DISTINCT",
+                  "\t\t\t[osaamisalat_avain]",
+                  "\t\tFROM [dw].[f_arvo_amis_tep]",
+                  "\t) q",
+                  "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca",
+                  ") q2",
+                  "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
+                ]
+              }
+            ]
+          }
+        ],
+        "annotations": [
+          {
+            "name": "_TM_ExtProp_QueryDefinition",
+            "value": [
+              "SELECT DISTINCT ",
+              "\t[osaamisalat_avain]",
+              "\t,[Koodit Osaamisala] = d.koodi",
+              "\t,[Osaamisala] = d.selite_fi",
+              "\t,[Kompetensområde] = d.selite_sv",
+              "\t,[Competence area] = d.selite_en",
+              "FROM (",
+              "\tSELECT DISTINCT",
+              "\t\t[osaamisalat_avain]",
+              "\t\t,[osaamisala] = TRIM(value)",
+              "\tFROM (",
+              "\t\tSELECT DISTINCT",
+              "\t\t\t[osaamisalat_avain]",
+              "\t\tFROM [dw].[f_arvo_amis_tep]",
+              "\t) q",
+              "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca",
+              ") q2",
+              "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala"
+            ]
+          },
+          {
+            "name": "_TM_ExtProp_DbTableName",
+            "value": "Osaamisalat"
+          },
+          {
+            "name": "QueryEditorSerialization",
+            "value": [
+              "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT ",
+              "\t[osaamisalat_avain]",
+              "\t,[Koodit Osaamisala] = d.koodi",
+              "\t,[Osaamisala] = d.selite_fi",
+              "\t,[Kompetensområde] = d.selite_sv",
+              "\t,[Competence area] = d.selite_en",
+              "FROM (",
+              "\tSELECT DISTINCT",
+              "\t\t[osaamisalat_avain]",
+              "\t\t,[osaamisala] = TRIM(value)",
+              "\tFROM (",
+              "\t\tSELECT DISTINCT",
+              "\t\t\t[osaamisalat_avain]",
+              "\t\tFROM [dw].[f_arvo_amis_tep]",
+              "\t) q",
+              "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca",
+              ") q2",
+              "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
+            ]
+          }
+        ]
+      },
+      {
         "name": "mittariryhma_ohjaajakysely_fi",
         "calculationGroup": {
           "precedence": 500,
@@ -8585,192 +8775,6 @@
             }
           }
         ]
-      },
-      {
-        "name": "Osaamisalat_avain",
-        "isHidden": true,
-        "columns": [
-          {
-            "name": "osaamisalat_avain",
-            "dataType": "string",
-            "sourceColumn": "osaamisalat_avain",
-            "sourceProviderType": "VarChar"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Osaamisalat_avain",
-            "dataView": "full",
-            "source": {
-              "type": "query",
-              "query": "SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]",
-              "dataSource": "SqlServer dwitvipusql22 ANTERO"
-            },
-            "annotations": [
-              {
-                "name": "QueryEditorSerialization",
-                "value": "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
-              }
-            ]
-          }
-        ],
-        "annotations": [
-          {
-            "name": "_TM_ExtProp_QueryDefinition",
-            "value": "SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]"
-          },
-          {
-            "name": "_TM_ExtProp_DbTableName",
-            "value": "Osaamisalat_avain"
-          },
-          {
-            "name": "QueryEditorSerialization",
-            "value": "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT [osaamisalat_avain] FROM [ANTERO].[dw].[f_arvo_amis_tep]</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
-          }
-        ]
-      },
-      {
-        "name": "Osaamisalat",
-        "columns": [
-          {
-            "name": "osaamisalat_avain",
-            "dataType": "string",
-            "isHidden": true,
-            "sourceColumn": "osaamisalat_avain",
-            "sourceProviderType": "VarChar"
-          },
-          {
-            "name": "Koodit Osaamisala",
-            "dataType": "string",
-            "sourceColumn": "Koodit Osaamisala",
-            "sourceProviderType": "VarChar"
-          },
-          {
-            "name": "Osaamisala",
-            "dataType": "string",
-            "sourceColumn": "Osaamisala",
-            "sourceProviderType": "VarChar"
-          },
-          {
-            "name": "Kompetensområde",
-            "dataType": "string",
-            "sourceColumn": "Kompetensområde",
-            "sourceProviderType": "VarChar"
-          },
-          {
-            "name": "Competence area",
-            "dataType": "string",
-            "sourceColumn": "Competence area",
-            "sourceProviderType": "VarChar"
-          }
-        ],
-        "partitions": [
-          {
-            "name": "Osaamisalat",
-            "dataView": "full",
-            "source": {
-              "type": "query",
-              "query": [
-                "SELECT DISTINCT ",
-                "\t[osaamisalat_avain]",
-                "\t,[Koodit Osaamisala] = d.koodi",
-                "\t,[Osaamisala] = d.selite_fi",
-                "\t,[Kompetensområde] = d.selite_sv",
-                "\t,[Competence area] = d.selite_en",
-                "FROM (",
-                "\tSELECT DISTINCT",
-                "\t\t[osaamisalat_avain]",
-                "\t\t,[osaamisala] = TRIM(value)",
-                "\tFROM (",
-                "\t\tSELECT DISTINCT",
-                "\t\t\t[osaamisalat_avain]",
-                "\t\tFROM [dw].[f_arvo_amis_tep]",
-                "\t) q",
-                "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca",
-                ") q2",
-                "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala"
-              ],
-              "dataSource": "SqlServer dwitvipusql22 ANTERO"
-            },
-            "annotations": [
-              {
-                "name": "QueryEditorSerialization",
-                "value": [
-                  "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT \r",
-                  "\t[osaamisalat_avain]\r",
-                  "\t,[Koodit Osaamisala] = d.koodi\r",
-                  "\t,[Osaamisala] = d.selite_fi\r",
-                  "\t,[Kompetensområde] = d.selite_sv\r",
-                  "\t,[Competence area] = d.selite_en\r",
-                  "FROM (\r",
-                  "\tSELECT DISTINCT\r",
-                  "\t\t[osaamisalat_avain]\r",
-                  "\t\t,[osaamisala] = TRIM(value)\r",
-                  "\tFROM (\r",
-                  "\t\tSELECT DISTINCT\r",
-                  "\t\t\t[osaamisalat_avain]\r",
-                  "\t\tFROM [dw].[f_arvo_amis_tep]\r",
-                  "\t) q\r",
-                  "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca\r",
-                  ") q2\r",
-                  "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
-                ]
-              }
-            ]
-          }
-        ],
-        "annotations": [
-          {
-            "name": "_TM_ExtProp_QueryDefinition",
-            "value": [
-              "SELECT DISTINCT \r",
-              "\t[osaamisalat_avain]\r",
-              "\t,[Koodit Osaamisala] = d.koodi\r",
-              "\t,[Osaamisala] = d.selite_fi\r",
-              "\t,[Kompetensområde] = d.selite_sv\r",
-              "\t,[Competence area] = d.selite_en\r",
-              "FROM (\r",
-              "\tSELECT DISTINCT\r",
-              "\t\t[osaamisalat_avain]\r",
-              "\t\t,[osaamisala] = TRIM(value)\r",
-              "\tFROM (\r",
-              "\t\tSELECT DISTINCT\r",
-              "\t\t\t[osaamisalat_avain]\r",
-              "\t\tFROM [dw].[f_arvo_amis_tep]\r",
-              "\t) q\r",
-              "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca\r",
-              ") q2\r",
-              "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala"
-            ]
-          },
-          {
-            "name": "_TM_ExtProp_DbTableName",
-            "value": "Osaamisalat"
-          },
-          {
-            "name": "QueryEditorSerialization",
-            "value": [
-              "<?xml version=\"1.0\" encoding=\"UTF-16\"?><Gemini xmlns=\"QueryEditorSerialization\"><AnnotationContent><![CDATA[<RSQueryCommandText>SELECT DISTINCT \r",
-              "\t[osaamisalat_avain]\r",
-              "\t,[Koodit Osaamisala] = d.koodi\r",
-              "\t,[Osaamisala] = d.selite_fi\r",
-              "\t,[Kompetensområde] = d.selite_sv\r",
-              "\t,[Competence area] = d.selite_en\r",
-              "FROM (\r",
-              "\tSELECT DISTINCT\r",
-              "\t\t[osaamisalat_avain]\r",
-              "\t\t,[osaamisala] = TRIM(value)\r",
-              "\tFROM (\r",
-              "\t\tSELECT DISTINCT\r",
-              "\t\t\t[osaamisalat_avain]\r",
-              "\t\tFROM [dw].[f_arvo_amis_tep]\r",
-              "\t) q\r",
-              "\tOUTER APPLY STRING_SPLIT(REPLACE(REPLACE(REPLACE([osaamisalat_avain], '[', ''), ']', ''), '''', ''), ',') ca\r",
-              ") q2\r",
-              "LEFT JOIN dw.d_osaamisala_koodisto d on d.koodi = q2.osaamisala</RSQueryCommandText><RSQueryCommandType>Text</RSQueryCommandType><RSQueryDesignState></RSQueryDesignState>]]></AnnotationContent></Gemini>"
-            ]
-          }
-        ]
       }
     ],
     "relationships": [
@@ -9227,6 +9231,10 @@
                 ]
               },
               {
+                "name": "Osaamisalat",
+                "translatedCaption": "Koulutuksen lisämuuttujat"
+              },
+              {
                 "name": "mittariryhma_ohjaajakysely_fi",
                 "translatedCaption": "\tMuuttujat",
                 "columns": [
@@ -9265,10 +9273,6 @@
                     "translatedCaption": "Lukumäärätieto"
                   }
                 ]
-              },
-              {
-                "name": "Osaamisalat",
-                "translatedCaption": "Koulutuksen lisämuuttujat"
               }
             ]
           }
@@ -9634,6 +9638,10 @@
                 ]
               },
               {
+                "name": "Osaamisalat",
+                "translatedCaption": "Tilläggsvariabler för utbildningen"
+              },
+              {
                 "name": "Mittarit_tyopaikkakysely",
                 "translatedCaption": "\tVariabler",
                 "columns": [
@@ -9672,10 +9680,6 @@
                     "translatedCaption": "Antalsuppgift"
                   }
                 ]
-              },
-              {
-                "name": "Osaamisalat",
-                "translatedCaption": "Tilläggsvariabler för utbildningen"
               }
             ]
           }
@@ -10041,6 +10045,10 @@
                 ]
               },
               {
+                "name": "Osaamisalat",
+                "translatedCaption": "Additional variables for education"
+              },
+              {
                 "name": "Mittarit_tyopaikkakysely",
                 "translatedCaption": "\tVariables",
                 "columns": [
@@ -10079,10 +10087,6 @@
                     "translatedCaption": "Numerical data"
                   }
                 ]
-              },
-              {
-                "name": "Osaamisalat",
-                "translatedCaption": "Additional variables for education"
               }
             ]
           }
@@ -10413,7 +10417,43 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkojen_lkm"
               }
             ]
           },
@@ -10425,22 +10465,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_tyopaikkakysely_fi",
-            "columns": [
-              {
-                "name": "lukumaaratieto_fi"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_tyopaikkakysely",
-            "columns": [
-              {
-                "name": "selite_fi"
               }
             ]
           },
@@ -10577,7 +10601,34 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
               }
             ]
           },
@@ -10589,22 +10640,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_ohjaajakysely_fi",
-            "columns": [
-              {
-                "name": "lukumaaratieto_fi"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_ohjaajakysely",
-            "columns": [
-              {
-                "name": "selite_fi"
               }
             ]
           },
@@ -11187,7 +11222,43 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkojen_lkm"
               }
             ]
           },
@@ -11199,22 +11270,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_tyopaikkakysely_sv",
-            "columns": [
-              {
-                "name": "lukumaaratieto_sv"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_tyopaikkakysely",
-            "columns": [
-              {
-                "name": "selite_sv"
               }
             ]
           },
@@ -11351,7 +11406,34 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
               }
             ]
           },
@@ -11363,22 +11445,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_ohjaajakysely_sv",
-            "columns": [
-              {
-                "name": "lukumaaratieto_sv"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_ohjaajakysely",
-            "columns": [
-              {
-                "name": "selite_sv"
               }
             ]
           },
@@ -11715,7 +11781,43 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkojen_lkm"
               }
             ]
           },
@@ -11727,22 +11829,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_tyopaikkakysely_en",
-            "columns": [
-              {
-                "name": "lukumaaratieto_en"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_tyopaikkakysely",
-            "columns": [
-              {
-                "name": "selite_en"
               }
             ]
           },
@@ -11879,7 +11965,37 @@
             ],
             "measures": [
               {
-                "name": "lukumaara"
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_lkm"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastattu_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "vastausosuus_tyopaikkajaksojen_paivien_lkm"
+              },
+              {
+                "name": "kyselyn_kohteiden_keskimaarainen_kesto"
+              },
+              {
+                "name": "vastattujen_tyopaikkajaksojen_keskimaarainen_kesto"
+              },
+              {
+                "name": "keskiarvo_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "keskihajonta_painotettu_tyopaikkajaksojen_kestolla"
+              },
+              {
+                "name": "kyselyn_kohteet_tyopaikkojen_lkm"
               }
             ]
           },
@@ -11891,22 +12007,6 @@
               },
               {
                 "name": "Sarakeleveys"
-              }
-            ]
-          },
-          {
-            "name": "mittariryhma_ohjaajakysely_en",
-            "columns": [
-              {
-                "name": "lukumaaratieto_en"
-              }
-            ]
-          },
-          {
-            "name": "Mittarit_ohjaajakysely",
-            "columns": [
-              {
-                "name": "selite_en"
               }
             ]
           },
@@ -11989,6 +12089,16 @@
           {
             "memberName": "DWI\\Z_DWIPVIPURD_Allow_All_Drives",
             "memberId": "S-1-5-21-2196741920-3238685902-2581541251-5673"
+          }
+        ]
+      },
+      {
+        "name": "anonymous",
+        "modelPermission": "read",
+        "members": [
+          {
+            "memberName": "NT AUTHORITY\\IUSR",
+            "memberId": "S-1-5-17"
           }
         ]
       }
