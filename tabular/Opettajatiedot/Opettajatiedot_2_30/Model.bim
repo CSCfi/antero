@@ -776,10 +776,11 @@
             "formatString": "0.0 %;-0.0 %;0.0 %"
           },
           {
-            "name": "Kelpoisten (TK) osuus kaikista",
+            "name": "_Kelpoisten (TK) osuus kaikista",
             "expression": [
               "",
               "var osa = [Kelpoisuus tehtävään (TK)]",
+              "//var osa =[Kelpoisuus tehtävään TK suodatettu]",
               "var osa_str = CONVERT(osa, STRING)",
               "var kaikki = [Opettajat]",
               "var kaikki_str = CONVERT(kaikki, STRING)",
@@ -788,6 +789,30 @@
               "IF(osa_str = \"1-4\", IF(kaikki > 8000, 0,",
               "CONCATENATE(FORMAT(1 / kaikki, \"0.0 % – \"), FORMAT(4 / kaikki, \"0.0 %\"))),",
               "DIVIDE(osa, kaikki))))"
+            ],
+            "formatString": "0.0 %;-0.0 %;0.0 %",
+            "isHidden": true
+          },
+          {
+            "name": "Kelpoisuus tehtävään TK suodatettu",
+            "expression": [
+              " ",
+              "var ftable = CALCULATETABLE(Muuttujat, KEEPFILTERS(Muuttujat[Koulutusaste] <> \"Varhaiskasvatus ja esiopetus\"))",
+              "var taulu = SUMMARIZE(ftable,[Kelpoisuus koulutusasteelle (TK)], [rivinro], [lkm])",
+              "var summa = SUMX(Filter(taulu, [Kelpoisuus koulutusasteelle (TK)] = \"Kelpoisuus tehtävään\"), [lkm])",
+              "return IF(summa= 0, BLANK(), IF(summa< 5, \"1-4\", MROUND(summa, 3)))"
+            ],
+            "isHidden": true
+          },
+          {
+            "name": "Kelpoisten (TK) osuus kaikista",
+            "expression": [
+              " ",
+              "IF(",
+              "    ISINSCOPE(Muuttujat[Koulutusaste]),",
+              "    [_Kelpoisten (TK) osuus kaikista],",
+              "    BLANK()",
+              ")"
             ],
             "formatString": "0.0 %;-0.0 %;0.0 %"
           }
@@ -995,9 +1020,6 @@
                 "name": "Ei kelpoisuutta tehtävään (TK)"
               },
               {
-                "name": "Kelpoisten (TK) osuus kaikista"
-              },
-              {
                 "name": "Kelpoisuus tehtävään (TK)"
               },
               {
@@ -1005,6 +1027,9 @@
               },
               {
                 "name": "Opettajat"
+              },
+              {
+                "name": "Kelpoisten (TK) osuus kaikista"
               }
             ]
           }
