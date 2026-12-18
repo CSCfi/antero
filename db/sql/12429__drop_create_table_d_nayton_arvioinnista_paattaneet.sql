@@ -27,7 +27,7 @@ CREATE TABLE [dw].[d_nayton_arvioinnista_paattaneet](
 			WHEN id = -1 THEN 'Tieto puuttuu'
             WHEN opettajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 'Opettaja ja työelämän edustaja'
             WHEN opettajat = 0 AND muut_koulutuksen_jarjestajan_edustajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 'Muu koulutuksen järjestäjän edustaja ja työelämän edustaja'
-            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2  THEN 'Kaksi koulutuksen järjestäjän edustajaa (erityinen syy)'
+            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2 and (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat = 0) THEN 'Kaksi koulutuksen järjestäjän edustajaa (erityinen syy)'
             ELSE 'Muu'
         END
     ) PERSISTED,
@@ -36,7 +36,7 @@ CREATE TABLE [dw].[d_nayton_arvioinnista_paattaneet](
 			WHEN id = -1 THEN 'Information saknas'
             WHEN opettajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 'Lärare och företrädare för arbetslivet'
             WHEN opettajat = 0 AND muut_koulutuksen_jarjestajan_edustajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 'Annan företrädare för utbildningsanordnaren och företrädare för arbetslivet'
-            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2  THEN 'Två företrädare för utbildningsanordnaren (av särskilda skäl)'
+            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2 and (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat = 0)  THEN 'Två företrädare för utbildningsanordnaren (av särskilda skäl)'
             ELSE 'Annat'
         END
     ) PERSISTED,
@@ -46,7 +46,7 @@ CREATE TABLE [dw].[d_nayton_arvioinnista_paattaneet](
 			WHEN id = -1 THEN 9
             WHEN opettajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 1
             WHEN opettajat = 0 AND muut_koulutuksen_jarjestajan_edustajat >= 1 AND (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat >= 1) THEN 2
-            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2  THEN 3
+            WHEN opettajat + muut_koulutuksen_jarjestajan_edustajat >= 2 and (tyonantajan_edustajat + tyontekijat + itsenaiset_ammatinharjoittajat = 0)  THEN 3
             ELSE 4
         END
     ) PERSISTED,
