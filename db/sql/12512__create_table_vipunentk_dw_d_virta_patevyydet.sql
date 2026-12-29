@@ -1,4 +1,4 @@
-﻿USE [VipunenTK_DW]
+USE [VipunenTK_DW]
 GO
 
 /****** Object:  Table [dbo].[d_virta_patevyydet]    Script Date: 29.12.2026 14.40.42 ******/
