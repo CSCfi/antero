@@ -13,7 +13,7 @@ GO
 
 
 
-CREATE VIEW [dbo].[v_tyosuhde] AS
+CREATE OR ALTER VIEW [dbo].[v_tyosuhde] AS
 
 SELECT [id]
       ,[luotu]
