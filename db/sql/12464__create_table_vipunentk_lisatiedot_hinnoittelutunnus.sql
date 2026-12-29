@@ -1,8 +1,10 @@
 USE [VipunenTK_lisatiedot]
 GO
+
 /****** Object:  Table [dbo].[hinnoittelutunnus]    Script Date: 29.12.2026 9.31.37 ******/
 SET ANSI_NULLS ON
 GO
+
 SET QUOTED_IDENTIFIER ON
 GO
 
