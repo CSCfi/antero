@@ -15,27 +15,26 @@ GO
 ALTER   VIEW [sa].[v_sa_amos_suoritepaatos_perusrahoituksen_kohdennukset_2026] AS
 
 SELECT 
-	[Koulutuksen j‰rjest‰j‰]
+	[Koulutuksen j√§rjest√§j√§]
 	,[Omistajatyyppi]
 	,[Y-tunnus]
 	,[Vuosi]
-	,[Suoritep‰‰tˆksen tyyppi]
-	,[Suoritep‰‰tˆs]
+	,[Suoritep√§√§t√∂ksen tyyppi]
+	,[Suoritep√§√§t√∂s]
 	,[Talousarvio]
-	,[K‰yttˆtarkoituksen kohdennus]
+	,[K√§ytt√∂tarkoituksen kohdennus]
 
-	,[Lukum‰‰r‰tieto_koodi] = (
+	,[Lukum√§√§r√§tieto_koodi] = (
 		select koodi 
 		from [dw].[d_amos_suoritepaatokset_lukumaaratieto_2026]
-		where selite_fi = 'Harkinnanvarainen rahoitus, Ä'
+		where selite_fi = 'Harkinnanvarainen rahoitus, ‚Ç¨'
 	)
-	,[arvo] = [Harkinnanvarainen rahoitus, Ä]
+	,[arvo] = [Harkinnanvarainen rahoitus, ‚Ç¨]
 	,[raportti] = 'perusrahoituksen_kohdennukset'
 
 FROM [sa].[sa_amos_suoritepaatos_perusrahoituksen_kohdennukset_uusi]
 	
-WHERE [Harkinnanvarainen rahoitus, Ä] != 0.00000
+WHERE [Harkinnanvarainen rahoitus, ‚Ç¨] != 0.00000
 
-GO
 
 
